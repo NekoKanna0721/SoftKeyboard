@@ -1,0 +1,121 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+	<Style x:Key="WindowControlButton" TargetType="Button">
+		<Setter Property="Background" Value="Transparent"/>
+		<Setter Property="BorderThickness" Value="0"/>
+		<Setter Property="Margin" Value="2"/>
+		<Setter Property="Foreground" Value="#9AAAB8"/>
+		<Setter Property="FontSize" Value="14"/>
+		<Setter Property="Padding" Value="5"/>
+		<Style.Triggers>
+			<Trigger Property="IsMouseOver" Value="True">
+				<Setter Property="Background" Value="#3C4250"/>
+				<Setter Property="Foreground" Value="#E6E6E6"/>
+			</Trigger>
+		</Style.Triggers>
+	</Style>
+
+	<Style x:Key="CandidateButtonStyle" TargetType="Button">
+		<Setter Property="Background" Value="#61AFEF" />
+		<Setter Property="Foreground" Value="#282C34" />
+		<Setter Property="BorderThickness" Value="0" />
+		<Setter Property="Padding" Value="12 6" />
+		<Setter Property="FontSize" Value="14" />
+		<Setter Property="Template">
+			<Setter.Value>
+				<ControlTemplate TargetType="Button">
+					<Border x:Name="ButtonBorder"
+                            Background="{TemplateBinding Background}"
+                            CornerRadius="8"
+                            Padding="{TemplateBinding Padding}">
+						<Border.Effect>
+							<DropShadowEffect Color="#000000" ShadowDepth="2" BlurRadius="6" Opacity="0.3" Direction="315"/>
+						</Border.Effect>
+						<ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+					</Border>
+					<ControlTemplate.Triggers>
+						<Trigger Property="IsMouseOver" Value="True">
+							<Setter TargetName="ButtonBorder" Property="Background" Value="#79B8FF" />
+						</Trigger>
+						<Trigger Property="IsPressed" Value="True">
+							<Setter TargetName="ButtonBorder" Property="Background" Value="#4C8BC7" />
+						</Trigger>
+					</ControlTemplate.Triggers>
+				</ControlTemplate>
+			</Setter.Value>
+		</Setter>
+	</Style>
+
+	<Style x:Key="KeyboardButtonStyle" TargetType="Button">
+		<Setter Property="Margin" Value="4"/>
+		<Setter Property="Background" Value="#3C4250"/>
+		<Setter Property="Foreground" Value="#E6E6E6"/>
+		<Setter Property="BorderThickness" Value="0"/>
+		<Setter Property="FontSize" Value="20"/>
+		<Setter Property="Template">
+			<Setter.Value>
+				<ControlTemplate TargetType="Button">
+					<Border x:Name="ButtonBorder"
+                            Background="{TemplateBinding Background}"
+                            CornerRadius="12"
+                            RenderTransformOrigin="0.5,0.5">
+						<Border.RenderTransform>
+							<ScaleTransform x:Name="ScaleTransform" ScaleX="1" ScaleY="1" />
+						</Border.RenderTransform>
+						<Border.Effect>
+							<DropShadowEffect x:Name="ShadowEffect" Color="#1E2127" ShadowDepth="4" BlurRadius="8" Opacity="0.6" Direction="315"/>
+						</Border.Effect>
+						<ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+					</Border>
+
+					<ControlTemplate.Triggers>
+						<Trigger Property="IsPressed" Value="True">
+							<Trigger.EnterActions>
+								<BeginStoryboard>
+									<Storyboard>
+										<DoubleAnimation Storyboard.TargetName="ScaleTransform"
+                                                         Storyboard.TargetProperty="ScaleX"
+                                                         To="0.95" Duration="0:0:0.05" />
+										<DoubleAnimation Storyboard.TargetName="ScaleTransform"
+                                                         Storyboard.TargetProperty="ScaleY"
+                                                         To="0.95" Duration="0:0:0.05" />
+										<ColorAnimation Storyboard.TargetName="ButtonBorder"
+                                                        Storyboard.TargetProperty="(Background).(SolidColorBrush.Color)"
+                                                        To="#30353E" Duration="0:0:0.05" />
+										<DoubleAnimation Storyboard.TargetName="ShadowEffect"
+                                                         Storyboard.TargetProperty="Opacity"
+                                                         To="0.1" Duration="0:0:0.05" />
+									</Storyboard>
+								</BeginStoryboard>
+							</Trigger.EnterActions>
+
+							<Trigger.ExitActions>
+								<BeginStoryboard>
+									<Storyboard>
+										<DoubleAnimation Storyboard.TargetName="ScaleTransform"
+                                                         Storyboard.TargetProperty="ScaleX"
+                                                         To="1.0" Duration="0:0:0.15" />
+										<DoubleAnimation Storyboard.TargetName="ScaleTransform"
+                                                         Storyboard.TargetProperty="ScaleY"
+                                                         To="1.0" Duration="0:0:0.15" />
+										<ColorAnimation Storyboard.TargetName="ButtonBorder"
+                                                        Storyboard.TargetProperty="(Background).(SolidColorBrush.Color)"
+                                                        To="#3C4250" Duration="0:0:0.15" />
+										<DoubleAnimation Storyboard.TargetName="ShadowEffect"
+                                                         Storyboard.TargetProperty="Opacity"
+                                                         To="0.6" Duration="0:0:0.15" />
+									</Storyboard>
+								</BeginStoryboard>
+							</Trigger.ExitActions>
+						</Trigger>
+
+						<Trigger Property="IsMouseOver" Value="True">
+							<Setter TargetName="ButtonBorder" Property="Background" Value="#4C5363" />
+						</Trigger>
+					</ControlTemplate.Triggers>
+				</ControlTemplate>
+			</Setter.Value>
+		</Setter>
+	</Style>
+</ResourceDictionary>
